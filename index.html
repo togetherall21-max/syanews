@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYA NEWS</title>
+  <style>
+  body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    background-color: #fff5f8;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  header {
+    background: linear-gradient(135deg, #ff4d6d, #ff073a);
+    color: white;
+    padding: 25px 40px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  nav {
+    background-color: #b3003b;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 12px 0;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  nav a:hover {
+    color: #ffd6e0;
+    transform: scale(1.05);
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    padding: 30px 40px;
+  }
+
+  .news {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(255, 0, 85, 0.1);
+    transition: 0.5s;
+    margin-bottom: 25px;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: fadeIn 1s forwards;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .news img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  .news h2 {
+    margin-top: 10px;
+    color: #ff4d6d;
+    text-align: center;
+  }
+
+  .sidebar {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(255, 0, 85, 0.1);
+  }
+
+  .sidebar h3 {
+    color: #b3003b;
+    border-bottom: 2px solid #ff4d6d;
+    padding-bottom: 5px;
+  }
+
+  .sidebar ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .sidebar ul li {
+    margin: 10px 0;
+  }
+
+  .sidebar ul li a {
+    text-decoration: none;
+    color: #ff4d6d;
+    transition: 0.3s;
+  }
+
+  .sidebar ul li a:hover {
+    color: #ff073a;
+    text-decoration: underline;
+  }
+
+  footer {
+    background-color: #b3003b;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+  }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SYA NEWS</h1>
+    <p>Portal berita terkini dari seluruh Indonesia</p>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showCategory('beranda')">Beranda</a>
+    <a href="#" onclick="showCategory('nasional')">Nasional</a>
+    <a href="#" onclick="showCategory('teknologi')">Teknologi</a>
+    <a href="#" onclick="showCategory('olahraga')">Olahraga</a>
+    <a href="#" onclick="showCategory('hiburan')">Hiburan</a>
+    <a href="#" onclick="showCategory('ekonomi')">Ekonomi</a>
+    <a href="#" onclick="showCategory('internasional')">Internasional</a>
+    <a href="#" onclick="showCategory('gayahidup')">Gaya Hidup</a>
+    <a href="#" onclick="showCategory('otomotif')">Otomotif</a>
+    <a href="#" onclick="showCategory('kuliner')">Kuliner</a>
+    <a href="#" onclick="showCategory('pendidikan')">Pendidikan</a>
+    <a href="#" onclick="showCategory('kesehatan')">Kesehatan</a>
+  </nav>
+
+  <div class="container">
+    <div id="berita-container">
+
+      <!-- BERITA UTAMA -->
+      <div class="news beranda">
+        <div style="background-color:#ff4d6d; color:white; padding:8px 15px; border-radius:6px; font-weight:bold; width:max-content; margin:0 auto 10px auto; box-shadow:0 2px 5px rgba(0,0,0,0.2);">
+          🔴 BREAKING NEWS
+        </div>
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Pantai Indonesia">
+        <h2>🌿 Alam dan Lingkungan Indonesia Terancam Perubahan Iklim</h2>
+        <p><strong>Jakarta, 18 Oktober 2025</strong> — Indonesia memperkuat langkah pelestarian lingkungan dengan program penghijauan nasional di berbagai wilayah.</p>
+      </div>
+
+      <!-- Nasional -->
+      <div class="news nasional" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1575936123452-b67c3203c357?auto=format&fit=crop&w=1000&q=80" alt="Gedung DPR RI">
+        <h2>Kebijakan Baru Diumumkan Pemerintah</h2>
+        <p>Pemerintah resmi meluncurkan kebijakan baru untuk mempercepat pemerataan ekonomi di seluruh Indonesia.</p>
+      </div>
+
+      <!-- Teknologi -->
+      <div class="news teknologi" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80" alt="Teknologi Indonesia">
+        <h2>Startup Indonesia Ciptakan Aplikasi Canggih</h2>
+        <p>Inovasi digital anak bangsa membantu UMKM memaksimalkan kinerja bisnis secara efisien.</p>
+      </div>
+
+      <!-- Olahraga -->
+      <div class="news olahraga" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1000&q=80" alt="Sepak Bola Indonesia">
+        <h2>Tim Nasional Indonesia Menang Besar di Laga Persahabatan</h2>
+        <p>Skuad Garuda tampil gemilang dan meraih pujian dunia internasional.</p>
+      </div>
+
+      <!-- Hiburan -->
+      <div class="news hiburan" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1525182008055-f88b95ff7980?auto=format&fit=crop&w=1000&q=80" alt="Konser Musik">
+        <h2>Konser Akbar di Jakarta Pecahkan Rekor</h2>
+        <p>Ribuan penonton memadati stadion dalam konser spektakuler musisi Indonesia.</p>
+      </div>
+
+      <!-- Ekonomi -->
+      <div class="news ekonomi" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80" alt="Ekonomi Indonesia">
+        <h2>Ekonomi Indonesia Tumbuh Positif di Kuartal Ketiga</h2>
+        <p>Bank Dunia mencatat pertumbuhan stabil dengan peningkatan ekspor dan investasi asing.</p>
+      </div>
+
+      <!-- Internasional -->
+      <div class="news internasional" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1500048993953-d23a436266cf?auto=format&fit=crop&w=1000&q=80" alt="Gedung PBB">
+        <h2>PBB Serukan Aksi Global Lindungi Bumi</h2>
+        <p>Negara-negara dunia sepakat memperkuat perjanjian perlindungan lingkungan.</p>
+      </div>
+
+      <!-- Gaya Hidup -->
+      <div class="news gayahidup" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=80" alt="Yoga Sehat">
+        <h2>Tren Gaya Hidup Sehat dan Ramah Lingkungan</h2>
+        <p>Masyarakat semakin sadar pentingnya gaya hidup berkelanjutan.</p>
+      </div>
+
+      <!-- Otomotif -->
+      <div class="news otomotif" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80" alt="Mobil Listrik">
+        <h2>Mobil Listrik Indonesia Siap Masuk Pasar Dunia</h2>
+        <p>Produk buatan lokal menembus pasar ekspor Asia dengan teknologi ramah lingkungan.</p>
+      </div>
+
+      <!-- Kuliner -->
+      <div class="news kuliner" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80" alt="Rendang Indonesia">
+        <h2>Rendang Kembali Dinobatkan Sebagai Makanan Terlezat Dunia</h2>
+        <p>Masakan khas Padang kembali menempati peringkat pertama kuliner dunia.</p>
+      </div>
+
+      <!-- Pendidikan -->
+      <div class="news pendidikan" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=1000&q=80" alt="Siswa Belajar">
+        <h2>Program Sekolah Digital Diperluas Nasional</h2>
+        <p>Kurikulum berbasis teknologi mulai diterapkan di seluruh Indonesia.</p>
+      </div>
+
+      <!-- Kesehatan -->
+      <div class="news kesehatan" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1588776814546-5c9a7f6e8f1c?auto=format&fit=crop&w=1000&q=80" alt="Kampanye Sehat">
+        <h2>Gerakan Nasional Hidup Sehat Resmi Diluncurkan</h2>
+        <p>Pemerintah mendorong masyarakat untuk rutin olahraga dan menjaga pola makan.</p>
+      </div>
+
+      <!-- Kesehatan tambahan -->
+      <div class="news kesehatan" style="display:none;">
+        <img src="https://images.unsplash.com/photo-1582719478185-2cf4b87f1b50?auto=format&fit=crop&w=1000&q=80" alt="Vaksinasi Indonesia">
+        <h2>Vaksinasi Nasional Capai Target 95% Penduduk</h2>
+        <p><strong>Jakarta, 18 Oktober 2025</strong> — Kementerian Kesehatan mengumumkan keberhasilan program vaksinasi nasional yang telah menjangkau lebih dari 260 juta dosis di seluruh Indonesia. Program ini dianggap sebagai pencapaian besar dalam menjaga ketahanan kesehatan masyarakat.</p>
+      </div>
+
+    </div>
+
+    <aside class="sidebar">
+      <h3>Berita Terpopuler</h3>
+      <ul>
+        <li><a href="#">Konser Akbar di Jakarta Pecahkan Rekor</a></li>
+        <li><a href="#">Program Sekolah Digital Diperluas Nasional</a></li>
+        <li><a href="#">Tim Nasional Indonesia Menang Besar di Laga Persahabatan</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer>
+    <p>© 2025 SYA NEWS | Semua Hak Dilindungi</p>
+  </footer>
+
+  <script>
+    function showCategory(category) {
+      const allNews = document.querySelectorAll('.news');
+      allNews.forEach(n => n.style.display = 'none');
+      const selected = document.querySelectorAll('.' + category);
+      selected.forEach(n => n.style.display = 'block');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
